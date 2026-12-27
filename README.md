@@ -12,15 +12,21 @@ The laptop does the computing. The phone is the remote: start, stop, live pictur
 
 ## Race videos
 
+One lap of the clean run, at real speed. Left: what the car sees, with the lane centre, wheel and speed. Right: from above.
+
+<img src="docs/lap_pov.gif" height="250" alt="Car's view during one lap"> <img src="docs/lap_top.gif" height="250" alt="The same lap from above">
+
+GitHub cannot play the full videos in the page. A click downloads the file.
+
 | | 5.40 laps in 60 s, clean | 6.38 laps in 60 s, touched the border |
 |---|---|---|
-| Car's view: lane centre, wheel, speed | [video](results/5_laps_pov.mp4) | [video](results/6_laps_pov.mp4) |
-| From above | [video](results/5_laps_top_view.mp4) | [video](results/6_laps_top_view.mp4) |
-| Original camera video | [video](results/5_laps_original.mp4) | |
+| Car's view: lane centre, wheel, speed | [video](results/5_laps_pov.mp4?raw=true) | [video](results/6_laps_pov.mp4?raw=true) |
+| From above | [video](results/5_laps_top_view.mp4?raw=true) | [video](results/6_laps_top_view.mp4?raw=true) |
+| Original camera video | [video](results/5_laps_original.mp4?raw=true) | |
 | Time, frame, wheel, speed | [CSV](results/5_laps_commands.csv) | [CSV](results/6_laps_commands.csv) |
 
 The map beside the car's view was added after the race, from the recording.
-In the simulator, at 30 cm/s: [video](results/simulator_30cms.mp4), 5.53 laps.
+In the simulator, at 30 cm/s: [video](results/simulator_30cms.mp4?raw=true), 5.53 laps.
 
 ## Try it without a car
 
