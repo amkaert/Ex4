@@ -1,5 +1,8 @@
 # The Amazing Race: a self-driving mini RC car
 
+**Submitted by:** אמיר דעיבס, נעים סמארה  
+**Course:** Introduction to Software Engineering, Ariel University, Ex4
+
 **Problem.** A toy car with a WiFi camera stands on a paper track. Using only its video, a computer must
 drive it around the track as many times as possible in one minute, without leaving the lane and without
 human help.
