@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amazing Race</title>
+<style>
+:root{--ink:#14181f;--line:#f4f4ef;--go:#ffd400;--stop:#e5383b;--dim:#9aa3b2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--line);font:18px/1.4 system-ui,sans-serif}
+main{max-width:560px;margin:auto;padding:12px 16px 32px}
+h1{font-size:20px;margin:4px 0 10px}
+#view{width:100%;aspect-ratio:848/478;background:#000;display:block;border-radius:8px;object-fit:contain}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);margin:14px 0;text-align:center}
+.nums b{display:block;font-size:30px;font-variant-numeric:tabular-nums}
+.nums span,label{color:var(--dim);font-size:15px}
+button{width:100%;min-height:72px;border:0;border-radius:8px;font:700 26px system-ui;color:var(--ink);background:var(--go)}
+button.on{background:var(--stop);color:#fff}
+#lap{min-height:52px;margin-top:10px;font-size:18px;background:#2a313d;color:var(--line)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.set{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+select,input{width:100%;margin-top:6px;font-size:18px;min-height:44px}
+select{background:#2a313d;color:var(--line);border:0;border-radius:6px;padding:0 10px}
+input{accent-color:var(--go)}
+#msg{min-height:26px;margin:12px 0;color:var(--dim);overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<main>
+<h1>Amazing Race <span id="mode"></span></h1>
+<img id="view" src="/video" alt="Live view from the car with the lane centre in yellow">
+<div class="nums">
+  <div><b id="t">0.0</b><span>seconds</span></div>
+  <div><b id="laps">0</b><span>laps</span></div>
+  <div><b id="wheel">50</b><span>wheel %</span></div>
+  <div><b id="speed">0</b><span>speed %</span></div>
+</div>
+<button id="go">Start race</button>
+<button id="lap">Count a lap</button>
+<p id="msg" role="status">Ready</p>
+<div class="set">
+  <label>Top speed <output id="so">24</output> cm/s
+    <input id="top" type="range" min="8" max="60" value="24"></label>
+  <label>Track
+    <select id="track"><option value="board">Pink board</option><option value="mat">Race mat</option></select></label>
+  <label>Direction
+    <select id="dir"><option value="0">With the arrows</option><option value="1">Against the arrows</option></select></label>
+  <label>Time
+    <select id="secs"><option value="60">60 s race</option><option value="120">120 s learning</option></select></label>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);let running=false;
+const post=(u,b={})=>fetch(u,{method:'POST',body:JSON.stringify(b)}).then(r=>r.json()).then(show).catch(lost);
+function lost(){$('msg').textContent='No connection to the laptop'}
+function show(s){running=s.running;$('t').textContent=s.t.toFixed(1);
+  for(const k of['laps','wheel','speed'])$(k).textContent=s[k];
+  $('msg').textContent=s.message;$('mode').textContent=s.sim?'(simulator)':'';
+  $('go').textContent=running?'STOP':'Start race';$('go').className=running?'on':'';
+  $('lap').hidden=$('track').value==='mat'||s.sim}
+$('go').onclick=()=>running?post('/stop'):post('/start',{speed:+$('top').value,track:$('track').value,reverse:$('dir').value==='1',seconds:+$('secs').value});
+$('lap').onclick=()=>post('/lap');
+$('top').oninput=()=>$('so').value=$('top').value;
+setInterval(()=>fetch('/status').then(r=>r.json()).then(show).catch(lost),300);
+</script>
+</body>
+</html>
