@@ -10,6 +10,18 @@ whose map is known. Not in scope: reverse, obstacles, other cars.
 **How it works.** `video frame -> position on the map -> lane centre -> wheel % and speed % -> car`, 25 times a second.
 The laptop does the computing. The phone is the remote: start, stop, live picture.
 
+## Race videos
+
+| | 5.40 laps in 60 s, clean | 6.38 laps in 60 s, touched the border |
+|---|---|---|
+| Car's view: lane centre, wheel, speed | [video](results/5_laps_pov.mp4) | [video](results/6_laps_pov.mp4) |
+| From above | [video](results/5_laps_top_view.mp4) | [video](results/6_laps_top_view.mp4) |
+| Original camera video | [video](results/5_laps_original.mp4) | |
+| Time, frame, wheel, speed | [CSV](results/5_laps_commands.csv) | [CSV](results/6_laps_commands.csv) |
+
+The map beside the car's view was added after the race, from the recording.
+In the simulator, at 30 cm/s: [video](results/simulator_30cms.mp4), 5.53 laps.
+
 ## Try it without a car
 
 ```bash
